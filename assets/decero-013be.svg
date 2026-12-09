@@ -1,0 +1,26 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="416" height="248" viewBox="0 0 416 248" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Fundal bilet (crest&#196;&#131;turi)" filter="url(#filter0_dd_0_90)">
+<use xlink:href="#stroke0_0_90" fill="white"/>
+<mask id="stroke1_0_90" fill="white">
+<use xlink:href="#stroke0_0_90"/>
+</mask>
+<path d="M108 12C108 18.6274 113.373 24 120 24C126.627 24 132 18.6274 132 12H380C391.046 12 400 20.9543 400 32V208C400 219.046 391.046 228 380 228H132C132 221.373 126.627 216 120 216C113.373 216 108 221.373 108 228H36C24.9543 228 16 219.046 16 208V32C16 20.9543 24.9543 12 36 12H108Z" stroke-width="2" stroke="#E5E5EB" mask="url(#stroke1_0_90)"/>
+</g>
+<defs>
+<filter id="filter0_dd_0_90" x="0" y="0" width="416" height="248" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1"/>
+<feGaussianBlur stdDeviation="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.067 0 0 0 0 0.067 0 0 0 0 0.075 0 0 0 0.06 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_90"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="8"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.067 0 0 0 0 0.067 0 0 0 0 0.075 0 0 0 0.06 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_0_90" result="effect2_dropShadow_0_90"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_0_90" result="shape"/>
+</filter>
+<path id="stroke0_0_90" d="M108 12C108 18.6274 113.373 24 120 24C126.627 24 132 18.6274 132 12H380C391.046 12 400 20.9543 400 32V208C400 219.046 391.046 228 380 228H132C132 221.373 126.627 216 120 216C113.373 216 108 221.373 108 228H36C24.9543 228 16 219.046 16 208V32C16 20.9543 24.9543 12 36 12H108Z"/>
+</defs>
+</svg>

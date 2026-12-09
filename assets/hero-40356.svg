@@ -1,0 +1,26 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="576" height="606" viewBox="0 0 576 606" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Fundal bilet" filter="url(#filter0_dd_0_51)">
+<use xlink:href="#stroke0_0_51" fill="white"/>
+<mask id="stroke1_0_51" fill="white">
+<use xlink:href="#stroke0_0_51"/>
+</mask>
+<path d="M508 24C519.046 24 528 32.9543 528 44V370C521.373 370 516 375.373 516 382C516 388.627 521.373 394 528 394V514C528 525.046 519.046 534 508 534H68C56.9543 534 48 525.046 48 514V394C54.6274 394 60 388.627 60 382C60 375.373 54.6274 370 48 370V44C48 32.9543 56.9543 24 68 24H508Z" stroke-width="2" stroke="#E5E5EB" mask="url(#stroke1_0_51)"/>
+</g>
+<defs>
+<filter id="filter0_dd_0_51" x="0" y="0" width="576" height="606" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="2"/>
+<feGaussianBlur stdDeviation="3"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.067 0 0 0 0 0.067 0 0 0 0 0.075 0 0 0 0.08 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_51"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="24"/>
+<feGaussianBlur stdDeviation="24"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.141 0 0 0 0 0.067 0 0 0 0 0.231 0 0 0 0.22 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_0_51" result="effect2_dropShadow_0_51"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_0_51" result="shape"/>
+</filter>
+<path id="stroke0_0_51" d="M508 24C519.046 24 528 32.9543 528 44V370C521.373 370 516 375.373 516 382C516 388.627 521.373 394 528 394V514C528 525.046 519.046 534 508 534H68C56.9543 534 48 525.046 48 514V394C54.6274 394 60 388.627 60 382C60 375.373 54.6274 370 48 370V44C48 32.9543 56.9543 24 68 24H508Z"/>
+</defs>
+</svg>

@@ -1,0 +1,276 @@
+/* Romfour · Homepage v2 · stări și hover (peste css/tailwind.css, codul din Figma)
+   Fiecare rețetă are pereche în Figma, pagina „Homepage v2 · HTML + componente” (430:2), planșa „Dev · Componente interactive”.
+   Tokeni: */
+:root {
+  --brand: #512a80;          /* surface/brand, action/primary */
+  --brand-deep: #351a55;     /* surface/brand-deep = hover pe butoane mov */
+  --route: #944ab5;          /* accent/route = focus */
+  --brand-soft: #f2f0f7;     /* surface/brand-soft */
+  --hover-light: #f1eaf7;    /* hover pe butoane albe / cu contur */
+  --subtle: #f6f5f9;
+  --border: #e5e5eb;
+  --ink: #111113;
+  --muted: #54545c;
+  --placeholder: #6b6b73;
+  /* Elevation/1 și Elevation/2 (stilurile de umbră din Figma), ca drop-shadow ca să urmeze crestăturile biletelor */
+  --elev-1: drop-shadow(0 1px 2px #1111130f) drop-shadow(0 4px 16px #1111130f);
+  --elev-2: drop-shadow(0 2px 6px #11111314) drop-shadow(0 24px 48px #24113b38);
+  /* Mișcare */
+  --hover-dur: 200ms;
+  --hover-ease: cubic-bezier(0, 0, 0.58, 1);   /* Figma EASE_OUT */
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: #fff; overflow-x: hidden; font-family: 'Open Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+[class*="font-['Open_Sans"] { font-family: 'Open Sans', system-ui, sans-serif !important; }
+/* resetări în stratul base (sub utilitarele Tailwind), ca să nu calce clasele din Figma */
+@layer base {
+  :where(#page) a { color: inherit; text-decoration: none; }
+  :where(#page) button { font: inherit; color: inherit; text-align: inherit; }
+  :where(#page) h1, :where(#page) h2, :where(#page) h3 { margin: 0; }
+}
+
+/* ---------- Hover: tranziție comună ---------- */
+[data-hover] {
+  cursor: pointer;
+  transition: translate var(--hover-dur) var(--hover-ease), scale var(--hover-dur) var(--hover-ease),
+    filter var(--hover-dur) var(--hover-ease), background-color var(--hover-dur) var(--hover-ease),
+    border-color var(--hover-dur) var(--hover-ease), box-shadow var(--hover-dur) var(--hover-ease),
+    color var(--hover-dur) var(--hover-ease), opacity var(--hover-dur) var(--hover-ease);
+}
+[data-hover] * { transition: translate var(--hover-dur) var(--hover-ease), scale 400ms var(--hover-ease), rotate 300ms var(--hover-ease), background-color var(--hover-dur) var(--hover-ease), color var(--hover-dur) var(--hover-ease), opacity var(--hover-dur) var(--hover-ease); }
+
+/* Carduri și bilete: urcă 4 px, Elevation/1 → Elevation/2 */
+[data-hover='lift']:hover { translate: 0 -4px; filter: var(--elev-2); }
+
+/* Butoane: la hover NU se închid la culoare, se fac plat mov-roz (#944AB5, accent/route), text alb.
+   Fără umbră și fără ridicare (cerut de client: plat). Alb pe #944AB5 = 5,4:1 (WCAG AA). */
+[data-hover='btn-dark']:hover, [data-hover='btn-light']:hover, [data-hover='btn-white']:hover {
+  background-color: var(--route) !important; border-color: var(--route) !important;
+}
+[data-hover^='btn']:hover p, [data-hover^='btn']:hover span { color: #fff !important; }
+[data-hover^='btn']:hover [aria-hidden='true'] { border-color: var(--route) !important; }
+[data-hover^='btn']:hover img { filter: brightness(0) invert(1); }
+[data-hover^='btn']:active { scale: 0.98; }
+
+/* Câmpuri (Plecare, Sosire, Dată, Persoane): contur mov + inel 1 px; la focus inel 2 px */
+[data-hover='field']:hover [data-name='Box'] { border-color: var(--brand) !important; box-shadow: 0 0 0 1px var(--brand); }
+[data-hover='field']:focus-within [data-name='Box'] { border-color: var(--brand) !important; box-shadow: 0 0 0 2px var(--brand); }
+[data-hover='field'] [data-name='Box'] { transition: border-color var(--hover-dur) var(--hover-ease), box-shadow var(--hover-dur) var(--hover-ease); }
+/* Căutarea din antet (pastilă) */
+[data-hover='field-pill']:hover { box-shadow: inset 0 0 0 1.5px var(--brand); }
+[data-hover='field-pill']:focus-within { box-shadow: inset 0 0 0 2px var(--brand); background: #fff !important; }
+
+/* Meniu (pe mov închis): bara albă de 3 px crește din stânga, ca indicatorul paginii curente */
+[data-hover='nav']::after { content: ''; position: absolute; left: 0; right: 0; top: 50px; height: 3px; border-radius: 2px 2px 0 0; background: #fff; scale: 0 1; transform-origin: left; transition: scale 250ms var(--hover-ease); }
+[data-hover='nav']:hover::after { scale: 1 1; }
+[data-hover='nav'][aria-current]::after { display: none; }
+
+/* Linkuri */
+[data-hover='link']:hover, [data-hover='link-plain']:hover p, [data-hover='link-dark']:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+[data-hover='link']:hover, #page [data-hover='link']:hover p { color: var(--route) !important; }
+[data-hover='link-dark']:hover { color: #fff !important; }
+[data-hover='fade']:hover { opacity: 0.8; }
+
+/* Taburi (căutare): activ = alb, contur jos mov 3 px; inactiv = gri, hover mov foarte deschis */
+#page .tab { background: var(--subtle); border-bottom: 1px solid var(--border); color: var(--muted); }
+#page .tab[aria-selected='true'] { background: #fff; border-bottom: 3px solid var(--brand); color: var(--brand); cursor: default; }
+#page .tab[aria-selected='false']:hover { background: var(--hover-light); color: var(--brand); }
+#page .tab p { color: inherit; }
+
+/* Radio (Rezervare persoane / Transfer aeroport) */
+#page [role='radio'] p { font-weight: 400; }
+#page [role='radio'][aria-checked='true'] p { font-weight: 600; }
+#page [role='radio']:hover p { color: var(--brand); }
+
+/* Inversează: rotire 180° la click, inel la hover */
+[data-hover='swap']:hover { border-color: var(--brand) !important; box-shadow: 0 0 0 1px var(--brand); }
+[data-hover='swap'] [data-name='icon/swap'] { transition: rotate 300ms var(--hover-ease); }
+[data-hover='swap'].is-swapped [data-name='icon/swap'] { rotate: 180deg; }
+
+/* Iconițe rotunde */
+[data-hover='icon-light']:hover:not(:disabled), [data-hover='icon-brand']:hover:not(:disabled) { background-color: var(--route) !important; border-color: var(--route) !important; }
+[data-hover='icon-light']:hover:not(:disabled) img { filter: brightness(0) invert(1); }
+[data-hover^='icon-']:disabled { opacity: 0.4; cursor: default; background-color: #fff !important; }
+[data-hover='icon-dark']:hover { background-color: rgba(255, 255, 255, 0.22) !important; }
+
+/* „De ce Romfour?”: biletul urcă, iar cercul iconiței devine mov cu iconița albă */
+[data-hover='benefit']:hover { translate: 0 -4px; filter: var(--elev-2); }
+#page .benefit-ic { color: var(--brand); transition: background-color 250ms var(--hover-ease), color 250ms var(--hover-ease); }
+#page [data-hover='benefit']:hover .benefit-ic { background-color: var(--brand) !important; color: #fff; }
+
+/* Card „La cerere”: urcă, umbră, cercul iconiței se face mov plin cu iconița albă (ca la „De ce Romfour”), săgeata înaintează 4 px.
+   Runda 7: fără contur mov la hover. */
+[data-hover='card-arrow']:hover { translate: 0 -4px; filter: var(--elev-1); }
+#page .cerere-ic { color: var(--brand); transition: background-color 250ms var(--hover-ease), color 250ms var(--hover-ease); }
+#page [data-hover='card-arrow']:hover .cerere-ic { background-color: var(--brand) !important; color: #fff; }
+/* Runda 8: cele 3 servicii principale (bilete) — la hover, același cerc mov plin cu iconița albă */
+#page .svc-ic { color: var(--brand); transition: background-color 250ms var(--hover-ease), color 250ms var(--hover-ease); }
+#page [data-hover='lift']:hover .svc-ic { background-color: var(--brand) !important; color: #fff; }
+[data-hover='card-arrow']:hover [data-name='icon/arrow'] { translate: 4px 0; }
+
+/* Bannere Servicii noi: urcă, poza se apropie ușor, săgeata înaintează */
+[data-hover='banner']:hover { translate: 0 -4px; filter: var(--elev-2); }
+[data-hover='banner'] .banner-img { transition: scale 600ms var(--hover-ease); }
+[data-hover='banner']:hover .banner-img { scale: 1.05; }
+[data-hover='banner']:hover [data-name^='Icon (rotund)'] { translate: 4px 0; }
+
+/* Insigne magazine, ANPC */
+[data-hover='badge']:hover { translate: 0 -2px; filter: var(--elev-1); }
+
+/* QR: fiecare cod e link spre magazin */
+[data-hover='qr']:hover { scale: 1.06; }
+[data-hover='qr']:hover p { color: var(--brand) !important; font-weight: 600; }
+
+/* ---------- FAQ (acordeon) ---------- */
+#page .faq-item { width: 588px; background: #fff; border: 1px solid var(--border); border-radius: 16px; box-sizing: border-box; }
+#page .faq-item.is-open { border: 1.5px solid var(--brand); }
+#page .faq-item:hover:not(.is-open) { border-color: var(--route); background: #fff; }
+#page .faq-item:hover:not(.is-open) .faq-icon { background: var(--hover-light); }
+#page .faq-q { display: flex; align-items: center; gap: 16px; width: 100%; padding: 16px 24px; background: none; border: 0; cursor: pointer; border-radius: 16px; transition: padding-bottom 300ms var(--hover-ease); }
+#page .is-open .faq-q { padding-bottom: 5px; }
+#page .faq-text { width: 484px; font: 700 20px/28px 'Open Sans', system-ui, sans-serif; color: var(--ink); }
+#page .faq-icon { position: relative; flex: none; width: 40px; height: 40px; border-radius: 20px; background: var(--brand-soft); transition: background-color 250ms var(--hover-ease), rotate 300ms var(--hover-ease); }
+#page .faq-icon img { position: absolute; left: 10px; top: 10px; width: 20px; height: 20px; transition: opacity 200ms var(--hover-ease); }
+#page .faq-icon .ic-minus { opacity: 0; }
+#page .is-open .faq-icon { background: var(--brand); rotate: 180deg; }
+#page .is-open .faq-icon .ic-minus { opacity: 1; }
+#page .is-open .faq-icon .ic-plus { opacity: 0; }
+#page .faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 300ms var(--hover-ease); }
+#page .is-open .faq-a { grid-template-rows: 1fr; }
+#page .faq-a-in { overflow: hidden; }
+#page .faq-a p { margin: 0; padding: 0 24px 24px; width: 484px; font: 400 16px/26px 'Open Sans', system-ui, sans-serif; color: var(--muted); opacity: 0; transition: opacity 200ms var(--hover-ease); }
+#page .is-open .faq-a p { opacity: 1; transition-delay: 100ms; }
+
+/* ---------- Carusel recenzii ---------- */
+#page .reviews-track { width: 1200px; transition: translate 500ms cubic-bezier(0.22, 1, 0.36, 1); cursor: grab; touch-action: pan-y; user-select: none; }
+#page .reviews-track.is-dragging { cursor: grabbing; transition: none; }
+#page .reviews-track img { -webkit-user-drag: none; }
+#page .review { transition: opacity 400ms var(--hover-ease); }
+#page .review.is-before { opacity: 0; pointer-events: none; }
+/* carusel infinit: după fiecare pas, pista sare înapoi în setul din mijloc, fără tranziție (invizibil) */
+#page .reviews-track.no-anim, #page .reviews-track.no-anim .review { transition: none !important; }
+#page .dot { padding: 0; border: 0; cursor: pointer; transition: width 300ms var(--hover-ease), background-color 300ms var(--hover-ease); }
+#page .dot[aria-current='true'] { width: 24px !important; background-color: var(--brand) !important; }
+#page .dot:not([aria-current='true']) { width: 8px !important; background-color: var(--border) !important; }
+#page .dot:not([aria-current='true']):hover { background-color: var(--route) !important; }
+
+/* ---------- Câmpuri editabile ---------- */
+#page input.field-input, #page input.search-input { flex: 1 0 0; min-width: 1px; border: 0; outline: 0; padding: 0; margin: 0; background: transparent; font: 400 16px/26px 'Open Sans', system-ui, sans-serif; color: var(--ink); }
+#page input.search-input { font-size: 14px; line-height: 20px; } /* runda 6: 14 px și în antetul normal */
+#page input::placeholder { color: var(--placeholder); opacity: 1; }
+#page input[type='search']::-webkit-search-cancel-button { display: none; }
+#page .date-native { position: absolute; right: 16px; bottom: 0; width: 20px; height: 1px; opacity: 0; pointer-events: none; }
+#page .select-native { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 16px; }
+#page .is-invalid [data-name='Box'] { border-color: #b42318 !important; box-shadow: 0 0 0 1px #b42318; }
+#page [hidden] { display: none !important; }
+/* stările formularului: 4 panouri cu aceeași înălțime (perforația biletului rămâne pe loc) */
+#page .fpanels { width: 416px; }
+#page .fpanel { display: flex; flex-direction: column; gap: 24px; height: 174px; }
+#page .frow { position: relative; display: flex; gap: 16px; width: 416px; }
+#page .frow.has-swap { height: 78px; }
+#page .frow > label { position: relative; width: 200px; flex: none; }
+#page .frow > label.is-wide { width: 416px; }
+#page .frow > [data-action='swap'] { position: absolute; left: 188px; top: 33px; z-index: 1; }
+#page .fhint { margin: -16px 0 0; font: 400 14px/20px 'Open Sans', system-ui, sans-serif; color: var(--muted); }
+#page .form-ok { margin: 0; text-align: center; font: 600 14px/20px 'Open Sans', system-ui, sans-serif; color: var(--brand); }
+#page .form-ok::before { content: '✓ '; }
+#page [data-value] { color: var(--ink) !important; }
+#page [data-value].is-placeholder { color: var(--placeholder) !important; }
+#page .is-invalid input::placeholder, #page .is-invalid [data-value] { color: #b42318 !important; }
+
+/* ---------- Focus vizibil (WCAG 2.4.7) ---------- */
+#page a:focus-visible, #page button:focus-visible, #page [data-hover]:focus-visible { outline: 3px solid var(--route); outline-offset: 3px; }
+#page .faq-q:focus-visible { outline-offset: -3px; }
+#page .select-native:focus-visible { outline: none; }
+#page label:has(.select-native:focus-visible) [data-name='Box'] { border-color: var(--brand) !important; box-shadow: 0 0 0 2px var(--brand); }
+
+/* Aplicația: telefonul și biletul nu mai plutesc (respins); urcă 4 px doar la hover (data-hover="lift") */
+#page [data-node-id='430:486'], #page [data-node-id='430:585'] { z-index: 2; cursor: default; } /* runda 4: urcă la hover, dar nu arată a buton */ /* deasupra rândului de text, ca hover-ul să ajungă la ele */
+
+/* Sofia: un puls scurt când e chemată din „Întreab-o pe Sofia” */
+@keyframes sofia-ping { 0% { box-shadow: 0 0 0 0 rgba(148, 74, 181, 0.55); } 100% { box-shadow: 0 0 0 18px rgba(148, 74, 181, 0); } }
+#page .is-ping { animation: sofia-ping 900ms var(--hover-ease) 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-hover], [data-hover] *, #page .faq-a, #page .faq-icon, #page .reviews-track { transition: none !important; }
+  #page .is-ping, #page .hdr-top.is-compact { animation: none; }
+}
+
+/* ===== Antet compact la scroll (Dev · Antet compact): rândul cu logo, căutare, telefon și cont rămâne sus, mai mic ===== */
+#page .hdr-spacer { display: none; height: 84px; flex: none; width: 100%; }
+#page .hdr-spacer.is-on { display: block; }
+#page .hdr-top.is-compact {
+  position: fixed; top: 0; left: 0; z-index: 60; width: 1920px !important; height: 64px !important;
+  box-shadow: 0 1px 2px #1111130f, 0 4px 16px #1111130f; /* Elevation/1 */
+  animation: hdr-in 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes hdr-in { from { transform: translateY(-100%); } to { transform: none; } }
+#page .hdr-top.is-compact [data-node-id='147:4'] { scale: 0.77; }
+#page .hdr-top.is-compact [data-name='Căutare servicii'] { height: 40px !important; width: 400px !important; padding-left: 16px !important; gap: 10px !important; }
+#page .hdr-top.is-compact [data-name='Căutare servicii'] .search-input { font-size: 14px; }
+#page .hdr-top.is-compact [data-name='Căutare servicii'] [data-name='icon/search'] { width: 18px !important; height: 18px !important; }
+#page .hdr-top.is-compact [data-name='icon cerc'] { scale: 0.85; }
+#page .hdr-top.is-compact [data-name='Dreapta'] p { font-size: 15px !important; }
+
+/* ===== Antet · telefon și Contul meu (runda 4): hover discret, fără subliniere ===== */
+#page [data-hover='head-link'] [data-name='icon cerc'] { transition: background-color var(--hover-dur) var(--hover-ease); }
+#page [data-hover='head-link']:hover [data-name='icon cerc'] { background-color: var(--route) !important; }
+#page [data-hover='head-link']:hover [data-name='icon cerc'] img { filter: brightness(0) invert(1); }
+#page [data-hover='head-link']:hover p { color: var(--route) !important; }
+
+/* ===== Descarcă aplicația (runda 4): pastilă mică; codurile QR apar doar la click ===== */
+#page .qr-pill { position: relative; z-index: 1; box-shadow: 0 1px 2px #1111130f, 0 4px 16px #1111130f; cursor: pointer; } /* Elevation/1 */
+#page .qr-pill:hover { border-color: var(--route); }
+#page .qr-pill:hover .qr-chip { background-color: var(--route); }
+#page .qr-chip { transition: background-color var(--hover-dur) var(--hover-ease); }
+/* atrage privirea o singură dată după încărcare: cercul cu QR pulsează de 2 ori (nu la „reducere mișcare”) */
+@keyframes qr-ping { 0% { box-shadow: 0 0 0 0 rgba(148, 74, 181, 0.5); } 100% { box-shadow: 0 0 0 12px rgba(148, 74, 181, 0); } }
+@media (prefers-reduced-motion: no-preference) { #page .qr-chip { animation: qr-ping 1100ms var(--hover-ease) 2.6s 2; } }
+#page .qr-chev { transition: rotate 250ms var(--hover-ease); }
+#page .qr-widget.is-open .qr-chev { rotate: 180deg; }
+#page .qr-panel { opacity: 0; visibility: hidden; translate: 0 8px; transform-origin: bottom right;
+  transition: opacity 200ms var(--hover-ease), translate 250ms var(--hover-ease), visibility 0s linear 250ms; }
+#page .qr-widget.is-open .qr-panel { opacity: 1; visibility: visible; translate: 0 0; transition: opacity 200ms var(--hover-ease), translate 250ms var(--hover-ease), visibility 0s; }
+@media (prefers-reduced-motion: reduce) { #page .qr-panel, #page .qr-chev { transition: none !important; } }
+
+/* ===== Meniuri derulante (runda 11): Transport persoane și Companie · Figma „Meniu · Derulant” ===== */
+#page .dd { position: relative; display: flex; align-items: center; height: 53px; }
+#page .dd-chev { transition: rotate 200ms var(--hover-ease); }
+#page .dd.is-open .dd-chev, #page .dd:hover .dd-chev, #page .dd:focus-within .dd-chev { rotate: 180deg; }
+#page .dd-toggle { position: absolute; right: -6px; top: 50%; width: 28px; height: 28px; margin-top: -14px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; }
+#page .dd-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 0; }
+#page .dd-menu {
+  position: absolute; left: -16px; top: 53px; z-index: 70; min-width: 280px; margin: 0; padding: 8px; list-style: none;
+  background: #fff; border-radius: 16px; box-shadow: 0 2px 6px #11111314, 0 24px 48px #24113b38; /* Elevation/2 */
+  opacity: 0; visibility: hidden; translate: 0 -6px;
+  transition: opacity 180ms var(--hover-ease), translate 220ms var(--hover-ease), visibility 0s linear 220ms;
+}
+/* puntea invizibilă dintre link și meniu, ca hover-ul să nu se piardă când cobori cu mouse-ul */
+#page .dd-menu::before { content: ''; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+#page .dd:hover .dd-menu, #page .dd:focus-within .dd-menu, #page .dd.is-open .dd-menu {
+  opacity: 1; visibility: visible; translate: 0 4px; transition: opacity 180ms var(--hover-ease), translate 220ms var(--hover-ease), visibility 0s;
+}
+#page .dd.is-closed .dd-menu { opacity: 0; visibility: hidden; }
+#page .dd.is-closed .dd-chev { rotate: 0deg; }
+#page .dd-menu a { display: flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 10px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); white-space: nowrap; transition: background-color var(--hover-dur) var(--hover-ease), color var(--hover-dur) var(--hover-ease); }
+#page .dd-menu a:hover, #page .dd-menu a:focus-visible { background: var(--hover-light); color: var(--brand); outline: none; }
+#page [data-node-id='I430:4;263:204'] { position: relative; z-index: 65; }
+@media (prefers-reduced-motion: reduce) { #page .dd-menu, #page .dd-chev { transition: none !important; } }
+
+/* ===== Varianta „Mai mică” (runda 11): totul cu o treaptă mai jos pe scara tipografică, butoane 48 ===== */
+/* Se activează cu html.v-mic (comutatorul din bara de sus a linkului de prezentare, sau #mai-mic). Figma: „Desktop 1920 · Mai mică”. */
+html.v-mic #page .text-\[80px\] { font-size: 61px !important; letter-spacing: -1.8px !important; }
+html.v-mic #page .text-\[49px\] { font-size: 39px !important; letter-spacing: -0.8px !important; }
+html.v-mic #page .text-\[39px\] { font-size: 31px !important; }
+html.v-mic #page .text-\[31px\] { font-size: 25px !important; letter-spacing: -0.25px !important; }
+html.v-mic #page .text-\[31px\].leading-\[40px\] { line-height: 32px !important; }
+html.v-mic #page .text-\[25px\] { font-size: 20px !important; }
+html.v-mic #page .text-\[20px\] { font-size: 18px !important; }
+html.v-mic #page .text-\[20px\].leading-\[32px\] { line-height: 28px !important; }
+html.v-mic #page .text-\[20px\] .leading-\[26px\] { line-height: 24px !important; }
+html.v-mic #page a.h-\[56px\][data-hover^='btn'], html.v-mic #page button.h-\[56px\][data-hover^='btn'] { height: 48px !important; }
+html.v-mic #page .size-\[64px\][data-name='Icon'] { width: 56px !important; height: 56px !important; }
+/* hero: coloana de text își păstrează lățimea (559), ca biletul de căutare să rămână la dreapta, unde era */
+html.v-mic #page [data-node-id='430:157'] { width: 559px; flex: none; }

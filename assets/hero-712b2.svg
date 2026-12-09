@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1300" height="1000" viewBox="0 0 1300 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse id="Roz &#195;&#174;n centru" cx="650" cy="500" rx="650" ry="500" fill="url(#paint0_radial_0_45)"/>
+<defs>
+<radialGradient id="paint0_radial_0_45" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(650 500) scale(650 500)">
+<stop stop-color="#CC5EA8" stop-opacity="0.85"/>
+<stop offset="0.55" stop-color="#A84FAD" stop-opacity="0.35"/>
+<stop offset="1" stop-color="#944AB5" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>
