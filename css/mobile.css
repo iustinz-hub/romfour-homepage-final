@@ -306,3 +306,66 @@ body.m-menu-open { overflow: hidden; }
 #page-m .m-sub-list[hidden] { display: none; }
 #page-m .m-nav .m-sub-list a { min-height: 44px; padding-left: 16px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--muted, #54545c); border-bottom: 0; }
 @media (prefers-reduced-motion: reduce) { #page-m .m-sub-btn svg { transition: none; } }
+
+/* ===== Interacțiuni pe mobil (runda 14): aceleași rețete ca pe desktop · Figma: seturile „Mobil · …” din Componente =====
+   Pe telefon se văd la atingere (:active); cu mouse (de ex. în previzualizarea #mobil) și la hover. */
+#page-m { -webkit-tap-highlight-color: transparent; }
+#page-m .m-btn, #page-m .m-icon-btn, #page-m .m-box, #page-m .m-svc, #page-m .m-plan, #page-m .m-review, #page-m .m-why li, #page-m .m-help,
+#page-m .m-list a, #page-m .m-banner, #page-m .m-banner-go, #page-m .m-stores a, #page-m .faq-item, #page-m .m-sofia, #page-m .m-link,
+#page-m .m-nav a, #page-m .m-sub-btn, #page-m .m-tabs [role='tab'], #page-m .m-radios [role='radio'], #page-m .m-circle {
+  transition: background-color .2s ease-out, border-color .2s ease-out, color .2s ease-out, box-shadow .2s ease-out, translate .2s ease-out, opacity .2s ease-out;
+}
+#page-m .m-banner img:first-child { transition: scale .4s ease-out; }
+#page-m .m-circle img, #page-m .m-banner-go img { transition: filter .2s ease-out; }
+#page-m .m-circle svg { transition: stroke .2s ease-out; }
+/* butoane: se „aprind” în #944AB5, text alb, plat (fără umbră) */
+#page-m .m-btn:active { background: var(--route) !important; border-color: var(--route) !important; color: #fff !important; }
+#page-m .m-icon-btn:active { background: var(--route); color: #fff; }
+/* câmpuri: contur mov */
+#page-m .m-field:active .m-box { border-color: var(--brand); }
+#page-m .m-box:focus-within { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
+/* carduri: se ridică (Elevation/2) */
+#page-m .m-svc:active, #page-m .m-plan:active, #page-m .m-review:active, #page-m .m-why li:active, #page-m .m-help:active { translate: 0 -2px; box-shadow: var(--elev-2); }
+#page-m .m-svc:active .m-svc-top .m-circle, #page-m .m-why li:active .m-circle, #page-m .m-list a:active .m-circle { background: var(--brand); }
+#page-m .m-svc:active .m-svc-top .m-circle img, #page-m .m-why li:active .m-circle img, #page-m .m-list a:active .m-circle img { filter: brightness(0) invert(1); }
+#page-m .m-why li:active .m-circle svg { stroke: #fff; }
+/* La cerere (listă): rândul se colorează */
+#page-m .m-list a:active { background: var(--subtle); }
+/* bannere: poza se apropie, săgeata devine mov */
+#page-m .m-banner:active img:first-child { scale: 1.04; }
+#page-m .m-banner:active .m-banner-go { background: var(--route); }
+#page-m .m-banner:active .m-banner-go img { filter: brightness(0) invert(1); }
+#page-m .m-stores a:active { translate: 0 -2px; }
+#page-m .faq-item:active:not(.is-open) { border-color: var(--route); }
+#page-m .m-sofia.is-shown:active { translate: 0 -2px; }
+#page-m .m-link:active, #page-m .m-nav a:active, #page-m .m-sub-btn:active, #page-m .m-tabs [role='tab']:active, #page-m .m-radios [role='radio']:active { color: var(--route); }
+
+@media (hover: hover) {
+  #page-m .m-btn:hover { background: var(--route) !important; border-color: var(--route) !important; color: #fff !important; }
+  #page-m .m-icon-btn:hover { background: var(--route); color: #fff; }
+  #page-m .m-field:hover .m-box { border-color: var(--brand); }
+  #page-m .m-svc:hover, #page-m .m-plan:hover, #page-m .m-review:hover, #page-m .m-why li:hover, #page-m .m-help:hover { translate: 0 -2px; box-shadow: var(--elev-2); }
+  #page-m .m-svc:hover .m-svc-top .m-circle, #page-m .m-why li:hover .m-circle, #page-m .m-list a:hover .m-circle { background: var(--brand); }
+  #page-m .m-svc:hover .m-svc-top .m-circle img, #page-m .m-why li:hover .m-circle img, #page-m .m-list a:hover .m-circle img { filter: brightness(0) invert(1); }
+  #page-m .m-why li:hover .m-circle svg { stroke: #fff; }
+  #page-m .m-list a:hover { background: var(--subtle); }
+  #page-m .m-banner:hover img:first-child { scale: 1.04; }
+  #page-m .m-banner:hover .m-banner-go { background: var(--route); }
+  #page-m .m-banner:hover .m-banner-go img { filter: brightness(0) invert(1); }
+  #page-m .m-stores a:hover { translate: 0 -2px; }
+  #page-m .faq-item:hover:not(.is-open) { border-color: var(--route); }
+  #page-m .faq-item:hover:not(.is-open) .faq-q i { background: #f1eaf7; }
+  #page-m .m-sofia.is-shown:hover { translate: 0 -2px; }
+  #page-m .m-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  #page-m .m-nav a:hover, #page-m .m-sub-btn:hover, #page-m .m-tabs [role='tab']:hover, #page-m .m-radios [role='radio']:hover { color: var(--route); }
+}
+/* recenzii: se pot trage și cu mouse-ul */
+#page-m .m-reviews { cursor: grab; }
+#page-m .m-reviews.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+#page-m .m-reviews.is-dragging * { pointer-events: none; }
+/* FAQ: secțiunea are o singură înălțime, oricare întrebare ar fi deschisă */
+#page-m .m-faq, #page .faq-lock { align-content: start; }
+.faq-measuring, .faq-measuring * { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  #page-m .m-btn, #page-m .m-svc, #page-m .m-plan, #page-m .m-review, #page-m .m-why li, #page-m .m-help, #page-m .m-banner img:first-child { transition: none !important; }
+}

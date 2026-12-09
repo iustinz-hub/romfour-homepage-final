@@ -406,6 +406,31 @@ html.in-telefon::-webkit-scrollbar { display: none; }`
         setOpen(item, open)
       }),
     )
+    // runda 14: secțiunea are o singură înălțime: lista își rezervă locul celei mai înalte stări
+    // (oricare întrebare deschisă), ca secțiunile de dedesubt să nu urce sau să coboare
+    if (!faqs.length) return
+    let box = faqs[0].parentElement
+    while (box && !faqs.every((f) => box.contains(f))) box = box.parentElement
+    box.classList.add('faq-lock')
+    const lock = () => {
+      if (!box.offsetParent) return // ascuns (varianta cealaltă: desktop / mobil)
+      const was = faqs.filter((f) => f.classList.contains('is-open'))
+      root.classList.add('faq-measuring')
+      box.style.minHeight = ''
+      let max = 0
+      faqs.forEach((f) => {
+        faqs.forEach((o) => setOpen(o, o === f))
+        max = Math.max(max, box.offsetHeight)
+      })
+      faqs.forEach((o) => setOpen(o, was.includes(o)))
+      box.style.minHeight = max + 'px'
+      void box.offsetHeight
+      requestAnimationFrame(() => root.classList.remove('faq-measuring'))
+    }
+    lock()
+    document.fonts?.ready.then(lock)
+    let rt
+    window.addEventListener('resize', () => (clearTimeout(rt), (rt = setTimeout(lock, 150))))
   })
 
   // ===== Recenzii: carusel cu săgeți, puncte și tragere (mouse / deget) =====
@@ -583,6 +608,30 @@ html.in-telefon::-webkit-scrollbar { display: none; }`
         dots.forEach((d, i) => d.classList.toggle('is-on', i === k))
       }
       rv.addEventListener('scroll', sync, { passive: true })
+      // runda 14: tragere și cu mouse-ul (pe telefon merge deja cu degetul); la eliberare se așază pe cel mai apropiat card
+      let sx = 0, sl = 0, moved = false, pid = null
+      rv.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return
+        pid = e.pointerId; sx = e.clientX; sl = rv.scrollLeft; moved = false
+      })
+      rv.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== pid) return
+        const dx = e.clientX - sx
+        if (!moved && Math.abs(dx) > 4) { moved = true; rv.classList.add('is-dragging'); rv.setPointerCapture(pid) }
+        if (moved) rv.scrollLeft = sl - dx
+      })
+      const end = (e) => {
+        if (e.pointerId !== pid) return
+        pid = null
+        if (!moved) return
+        const x = rv.scrollLeft
+        const target = cards.reduce((b, c) => (Math.abs(c.offsetLeft - cards[0].offsetLeft - x) < Math.abs(b.offsetLeft - cards[0].offsetLeft - x) ? c : b), cards[0])
+        rv.classList.remove('is-dragging')
+        rv.scrollTo({ left: target.offsetLeft - cards[0].offsetLeft, behavior: reduced ? 'auto' : 'smooth' })
+      }
+      rv.addEventListener('pointerup', end)
+      rv.addEventListener('pointercancel', end)
+      rv.addEventListener('dragstart', (e) => e.preventDefault())
     }
   }
 }
