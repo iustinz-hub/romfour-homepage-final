@@ -258,19 +258,3 @@ body { margin: 0; background: #fff; overflow-x: hidden; font-family: 'Open Sans'
 #page .dd-menu a:hover, #page .dd-menu a:focus-visible { background: var(--hover-light); color: var(--brand); outline: none; }
 #page [data-node-id='I430:4;263:204'] { position: relative; z-index: 65; }
 @media (prefers-reduced-motion: reduce) { #page .dd-menu, #page .dd-chev { transition: none !important; } }
-
-/* ===== Varianta „Mai mică” (runda 11): totul cu o treaptă mai jos pe scara tipografică, butoane 48 ===== */
-/* Se activează cu html.v-mic (comutatorul din bara de sus a linkului de prezentare, sau #mai-mic). Figma: „Desktop 1920 · Mai mică”. */
-html.v-mic #page .text-\[80px\] { font-size: 61px !important; letter-spacing: -1.8px !important; }
-html.v-mic #page .text-\[49px\] { font-size: 39px !important; letter-spacing: -0.8px !important; }
-html.v-mic #page .text-\[39px\] { font-size: 31px !important; }
-html.v-mic #page .text-\[31px\] { font-size: 25px !important; letter-spacing: -0.25px !important; }
-html.v-mic #page .text-\[31px\].leading-\[40px\] { line-height: 32px !important; }
-html.v-mic #page .text-\[25px\] { font-size: 20px !important; }
-html.v-mic #page .text-\[20px\] { font-size: 18px !important; }
-html.v-mic #page .text-\[20px\].leading-\[32px\] { line-height: 28px !important; }
-html.v-mic #page .text-\[20px\] .leading-\[26px\] { line-height: 24px !important; }
-html.v-mic #page a.h-\[56px\][data-hover^='btn'], html.v-mic #page button.h-\[56px\][data-hover^='btn'] { height: 48px !important; }
-html.v-mic #page .size-\[64px\][data-name='Icon'] { width: 56px !important; height: 56px !important; }
-/* hero: coloana de text își păstrează lățimea (559), ca biletul de căutare să rămână la dreapta, unde era */
-html.v-mic #page [data-node-id='430:157'] { width: 559px; flex: none; }

@@ -38,7 +38,7 @@ html.in-telefon::-webkit-scrollbar { display: none; }`
     root.classList.add('pv-mobil')
     box = document.createElement('div')
     box.className = 'pv'
-    box.innerHTML = '<div class="pv-bar"><b>Romfour · Homepage v2</b><span>Varianta de mobil, 390 px</span>' + SWITCH + '</div><div class="pv-stage"><div class="pv-phone"><iframe title="Romfour pe mobil, 390 px"></iframe></div></div>'
+    box.innerHTML = '<div class="pv-bar"><b>Romfour · Homepage final</b><span>Varianta de mobil, 390 px</span>' + SWITCH + '</div><div class="pv-stage"><div class="pv-phone"><iframe title="Romfour pe mobil, 390 px"></iframe></div></div>'
     box.querySelector('iframe').src = location.href.split('#')[0] + '#in-telefon'
     document.body.appendChild(box)
     fitPhone()
@@ -49,22 +49,15 @@ html.in-telefon::-webkit-scrollbar { display: none; }`
     box = null
     root.classList.remove('pv-mobil')
   }
-  // runda 11: un singur link cu toate variantele: Desktop · Desktop mai mic (#mai-mic) · Mobil (#mobil)
-  const SWITCH = '<nav class="vs" aria-label="Variante"><a href="#desktop" data-v="desktop">Desktop</a><a href="#mai-mic" data-v="mic">Desktop · mai mic</a><a href="#mobil" data-v="mobil">Mobil</a></nav>'
-  let mic = false
-  try { mic = sessionStorage.getItem('romfour-v') === 'mic' } catch (e) {}
+  // runda 11: un singur link cu ambele variante: Desktop · Mobil (#mobil). Varianta „mai mică” a fost respinsă (runda 12).
+  const SWITCH = '<nav class="vs" aria-label="Variante"><a href="#desktop" data-v="desktop">Desktop</a><a href="#mobil" data-v="mobil">Mobil</a></nav>'
   let float = null
   const mark = () => {
-    const cur = location.hash === '#mobil' ? 'mobil' : mic ? 'mic' : 'desktop'
+    const cur = location.hash === '#mobil' ? 'mobil' : 'desktop'
     document.querySelectorAll('.vs a').forEach((a) => (a.dataset.v === cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')))
   }
   const route = () => {
-    const h = location.hash
-    if (h === '#mai-mic') mic = true
-    if (h === '#desktop') mic = false
-    try { sessionStorage.setItem('romfour-v', mic ? 'mic' : 'desktop') } catch (e) {}
-    root.classList.toggle('v-mic', mic && !root.classList.contains('in-telefon'))
-    h === '#mobil' ? show() : hide()
+    location.hash === '#mobil' ? show() : hide()
     if (!float && !root.classList.contains('in-telefon')) {
       float = document.createElement('div')
       float.className = 'vs-float'
@@ -72,7 +65,6 @@ html.in-telefon::-webkit-scrollbar { display: none; }`
       document.body.appendChild(float)
     }
     mark()
-    if (h === '#mai-mic' || h === '#desktop') window.scrollTo(0, 0)
   }
   window.addEventListener('hashchange', route)
   window.addEventListener('resize', fitPhone)
