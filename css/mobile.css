@@ -35,7 +35,7 @@
 #page-m .m-h1 { font-size: 40px; line-height: 44px; font-weight: 800; letter-spacing: -1.2px; color: #fff; }
 #page-m .m-h2 { font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: -0.6px; }
 #page-m .m-h3 { font-size: 20px; line-height: 28px; font-weight: 700; }
-#page-m .m-h4 { font-size: 18px; line-height: 26px; font-weight: 700; margin-top: 40px; margin-bottom: 16px; }
+#page-m .m-h4 { font-size: 18px; line-height: 26px; font-weight: 700; margin-top: 50px; margin-bottom: 16px; }
 #page-m .m-lead { margin-top: 10px; color: var(--muted); font-size: 16px; line-height: 24px; }
 #page-m .on-brand { color: #fff; }
 #page-m .m-lead.on-brand { color: var(--on-brand-muted); }
@@ -88,13 +88,13 @@
 #page-m .m-perf::before, #page-m .m-perf::after { content: ''; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 999px; background: var(--perf-bg, #512a80); }
 #page-m .m-perf::before { left: -10px; }
 #page-m .m-perf::after { right: -10px; }
-#page-m .m-hero .m-perf { --perf-bg: #45246d; }
-#page-m .m-svc .m-perf { --perf-bg: var(--subtle); margin: 20px -20px; }
+#page-m .m-hero .m-perf { --perf-bg: #45246d; margin: 19px -20px; }
+#page-m .m-svc .m-perf { --perf-bg: var(--subtle); margin: 25px -20px; }
 
 /* taburi */
 #page-m .m-tabs { display: flex; }
 #page-m .m-tabs [role='tab'] { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; font-size: 15px; font-weight: 600; color: var(--muted); background: var(--subtle); border-bottom: 1px solid var(--line); }
-#page-m .m-tabs [role='tab'] img { opacity: .7; }
+#page-m .m-tabs [role='tab'] img { width: 18px; height: 18px; opacity: .7; }
 #page-m .m-tabs [role='tab'][aria-selected='true'] { color: var(--brand); background: #fff; border-bottom: 3px solid var(--brand); }
 #page-m .m-tabs [role='tab'][aria-selected='true'] img { opacity: 1; }
 
@@ -103,7 +103,7 @@
 #page-m .m-radios { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
 #page-m .m-radios [role='radio'] { display: flex; align-items: center; gap: 8px; min-height: 32px; font-size: 15px; line-height: 20px; }
 #page-m .m-radios [role='radio'][aria-checked='true'] { font-weight: 600; }
-#page-m .fpanel { display: flex; flex-direction: column; gap: 12px; }
+#page-m .fpanel { display: flex; flex-direction: column; gap: 16px; }
 #page-m .frow { position: relative; display: grid; grid-template-columns: 1fr; gap: 12px; }
 #page-m .frow.m-row2 { grid-template-columns: 1fr 1fr; }
 #page-m .m-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -154,34 +154,35 @@
 #page-m .m-svc-foot { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
 #page-m .m-svc-foot .m-btn { width: 100%; }
 #page-m .m-price { font-size: 26px; line-height: 32px; font-weight: 800; color: var(--brand); white-space: nowrap; }
-#page-m .m-price span { font-size: 14px; font-weight: 400; color: var(--muted); }
+#page-m .m-price span { font-size: 14px; line-height: 1; font-weight: 400; color: var(--muted); }
 #page-m .m-list { background: #fff; border-radius: 16px; box-shadow: var(--elev-1); overflow: hidden; }
-#page-m .m-list li + li { border-top: 1px solid var(--line); }
+#page-m .m-list li + li { box-shadow: 0 -1px 0 var(--line); } /* linia nu adaugă înălțime: rânduri de 68, ca în Figma */
 #page-m .m-list a { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 12px 16px; }
 #page-m .m-list-t { flex: 1; display: flex; flex-direction: column; }
 #page-m .m-list-t b { font-size: 16px; line-height: 22px; }
 #page-m .m-list-t small { font-size: 14px; line-height: 20px; color: var(--muted); }
 
 /* ---------- servicii noi ---------- */
-#page-m .m-banner { position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 200px; padding: 18px 18px 20px; border-radius: 20px; overflow: hidden; isolation: isolate; }
+#page-m .m-banner { position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 200px; padding: 18px 18px 20px; border-radius: 24px; overflow: hidden; isolation: isolate; }
 #page-m .m-banner > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 #page-m .m-banner-tint { position: absolute; inset: 0; z-index: -1; background: #512a80; mix-blend-mode: color; opacity: .9; }
-#page-m .m-banner::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(53, 26, 85, 0) 40%, rgba(53, 26, 85, 0.9) 100%); }
-#page-m .m-tag { align-self: flex-start; padding: 2px 10px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 12px; line-height: 18px; font-weight: 600; }
-#page-m .m-banner-t { font-size: 22px; line-height: 28px; font-weight: 800; color: #fff; padding-right: 52px; }
-#page-m .m-banner-go { position: absolute; right: 18px; bottom: 20px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; background: #fff; }
+#page-m .m-banner::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(53, 26, 85, .5) 0%, rgba(53, 26, 85, 0) 35%), linear-gradient(180deg, rgba(53, 26, 85, 0) 30%, rgba(53, 26, 85, .9) 100%); } /* = Figma: umbră sus pentru etichetă + umbră jos pentru titlu */
+#page-m .m-tag { align-self: flex-start; padding: 6px 14px; border-radius: 999px; background: #fff; color: var(--brand); font-size: 13px; line-height: 20px; font-weight: 600; }
+#page-m .m-banner-t { font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -0.33px; color: #fff; padding-left: 4px; padding-right: 52px; }
+#page-m .m-banner-go img { width: 22px; height: 22px; }
+#page-m .m-banner-go { position: absolute; right: 18px; bottom: 20px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 999px; background: #fff; }
 
 /* ---------- aplicația ---------- */
 #page-m .m-app { background: radial-gradient(90% 50% at 30% 55%, #7a3fa6 0%, rgba(122, 63, 166, 0) 70%), var(--brand); }
-#page-m .m-app-visual { position: relative; height: 420px; margin-top: 20px; }
+#page-m .m-app-visual { position: relative; height: 420px; margin-top: 10px; }
 /* runda 10: în spate doar o lumină scurtă (gradient radial), fără linie, ca telefonul și biletul să iasă în evidență */
 #page-m .m-app-glow { position: absolute; left: 50%; top: 50%; width: 380px; height: 380px; translate: -55% -50%; border-radius: 999px; background: radial-gradient(closest-side, rgba(206, 150, 240, .6), rgba(148, 74, 181, .25) 55%, rgba(148, 74, 181, 0)); }
 #page-m .m-app-phone { position: absolute; left: 50%; top: 0; width: 236px; translate: -76% 0; filter: drop-shadow(0 24px 32px rgba(20, 6, 40, .45)); }
 #page-m .m-app-ticket { position: absolute; left: 50%; top: 170px; width: 176px; translate: 4% 0; filter: drop-shadow(0 16px 24px rgba(20, 6, 40, .35)); }
-#page-m .m-checks { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+#page-m .m-checks { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
 #page-m .m-checks li { display: flex; align-items: center; gap: 12px; color: #fff; font-size: 16px; line-height: 22px; }
 #page-m .m-check { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: rgba(255, 255, 255, .14); color: #fff; flex: none; }
-#page-m .m-stores { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+#page-m .m-stores { display: flex; gap: 10px; margin-top: 38px; flex-wrap: wrap; }
 #page-m .m-stores img { height: 44px; width: auto; }
 
 /* ---------- de ce romfour ---------- */
@@ -200,8 +201,8 @@
 #page-m .m-plan-disc { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 10px; margin: 16px 0; padding: 12px 14px; border-radius: 12px; background: var(--subtle); }
 #page-m .m-plan-disc small { grid-column: 1 / -1; font-size: 12px; line-height: 16px; color: var(--muted); }
 #page-m .m-plan-disc b { font-size: 24px; line-height: 30px; font-weight: 800; color: var(--brand); }
-#page-m .m-plan-disc span { font-size: 13px; color: var(--muted); }
-#page-m .m-plan-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+#page-m .m-plan-disc span { font-size: 13px; line-height: 18px; color: var(--muted); }
+#page-m .m-plan-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
 #page-m .m-plan-list li { position: relative; padding-left: 30px; font-size: 15px; line-height: 22px; }
 #page-m .m-plan-list li::before { content: ''; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 999px; background: var(--soft) url('../assets/abonamente-b66e7.svg') center / 12px no-repeat; }
 #page-m .is-platinum { background: linear-gradient(160deg, #3c1f60, #2a1446); color: #fff; box-shadow: var(--elev-2); }
@@ -212,39 +213,42 @@
 #page-m .is-platinum .m-plan-list li::before { background: rgba(255, 255, 255, .14) url('../assets/abonamente-16866.svg') center / 12px no-repeat; }
 
 /* ---------- recenzii (glisare cu snap) ---------- */
-#page-m .m-google { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; color: var(--muted); }
+#page-m .m-google { display: flex; align-items: center; gap: 8px; margin-top: 8px; margin-bottom: -2px; padding: 2px 0; /* țintă de 24 px, rând de 20 ca în Figma */ font-size: 14px; line-height: 20px; color: var(--muted); }
 #page-m .m-stars { color: #fbbc04; letter-spacing: 1px; font-size: 14px; }
-#page-m .m-reviews { display: flex; gap: 12px; margin: 24px calc(-1 * var(--pad)) 0; padding: 4px var(--pad) 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); scrollbar-width: none; max-width: none; }
+#page-m .m-reviews { display: flex; gap: 12px; margin: 10px calc(-1 * var(--pad)) 0; padding: 14px var(--pad) 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); scrollbar-width: none; max-width: none; }
 #page-m .m-reviews::-webkit-scrollbar { display: none; }
-#page-m .m-review { flex: 0 0 min(300px, 82%); scroll-snap-align: start; padding: 18px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: var(--elev-1); }
-#page-m .m-review header { display: flex; align-items: center; gap: 10px; }
-#page-m .m-review header div { flex: 1; display: flex; flex-direction: column; }
-#page-m .m-review header b { font-size: 15px; line-height: 20px; }
+#page-m .m-review { flex: 0 0 min(300px, 86%); height: 208px; overflow: hidden; scroll-snap-align: start; padding: 22px 23px 0; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: var(--elev-1); }
+#page-m .m-review header { display: flex; align-items: center; gap: 12px; min-height: 41px; }
+#page-m .m-review header div { flex: 1; display: flex; flex-direction: column; gap: 1px; }
+#page-m .m-review header > img { width: 24px; height: 24px; align-self: flex-end; margin-bottom: 8px; }
+#page-m .m-review header b { font-size: 16px; line-height: 22px; font-weight: 600; }
 #page-m .m-review header small { font-size: 13px; line-height: 18px; color: var(--muted); }
-#page-m .m-ava { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; color: #fff; font-weight: 700; font-size: 15px; }
-#page-m .m-review-meta { margin: 12px 0 8px; font-size: 13px; color: var(--muted); }
+#page-m .m-ava { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 999px; color: #fff; font-weight: 600; font-size: 16px; }
+#page-m .m-review-meta { display: flex; align-items: center; gap: 12px; height: 18px; margin: 18px 0 16px; font-size: 13px; line-height: 18px; color: var(--muted); }
+#page-m .m-review-meta .m-stars { font-size: 16px; line-height: 16px; letter-spacing: 2px; }
 #page-m .m-review { display: flex; flex-direction: column; }
-#page-m .m-review > p:last-child { font-size: 15px; line-height: 22px; height: 88px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
-#page-m .m-dots { display: flex; justify-content: center; gap: 6px; }
+#page-m .m-review > p:last-child { font-size: 16px; line-height: 26px; color: var(--ink); height: 78px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+#page-m .m-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
 #page-m .m-dots i { width: 8px; height: 8px; border-radius: 999px; background: var(--line); transition: width .25s, background-color .25s; }
 #page-m .m-dots i.is-on { width: 24px; background: var(--brand); }
 
 /* ---------- FAQ ---------- */
 #page-m .m-faq { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
-#page-m .faq-item { background: #fff; border: 1px solid var(--line); border-radius: 14px; transition: border-color .2s; }
-#page-m .faq-item.is-open { border-color: #b79bd6; }
-#page-m .faq-q { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 14px 16px; font-size: 16px; line-height: 22px; font-weight: 700; }
+#page-m .faq-item { background: #fff; border: 1px solid var(--line); border-radius: 16px; transition: border-color .2s, box-shadow .2s; }
+#page-m .faq-item.is-open { border-color: var(--brand); box-shadow: inset 0 0 0 .5px var(--brand); } /* 1,5 px mov, ca în Figma */
+#page-m .faq-q { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 72px; padding: 16px 23px; font-size: 16px; line-height: 22px; font-weight: 700; transition: padding .3s cubic-bezier(.22, 1, .36, 1); }
+#page-m .is-open .faq-q { padding-bottom: 5px; min-height: 61px; }
 #page-m .faq-q span { flex: 1; }
-#page-m .faq-q i { position: relative; width: 28px; height: 28px; border-radius: 999px; background: var(--soft); flex: none; transition: background-color .2s; }
+#page-m .faq-q i { position: relative; width: 40px; height: 40px; border-radius: 999px; background: var(--soft); flex: none; transition: background-color .2s; }
 #page-m .faq-q i::before, #page-m .faq-q i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; border-radius: 2px; background: var(--brand); translate: -50% -50%; transition: rotate .25s, background-color .2s; }
 #page-m .faq-q i::after { rotate: 90deg; }
 #page-m .is-open .faq-q i { background: var(--brand); }
 #page-m .is-open .faq-q i::before, #page-m .is-open .faq-q i::after { background: #fff; }
 #page-m .is-open .faq-q i::after { rotate: 0deg; }
 #page-m .faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s cubic-bezier(.22, 1, .36, 1); }
-#page-m .faq-a > p { overflow: hidden; padding: 0 16px; font-size: 15px; line-height: 22px; color: var(--muted); }
+#page-m .faq-a > p { overflow: hidden; padding: 0 23px; font-size: 15px; line-height: 22px; color: var(--muted); }
 #page-m .is-open .faq-a { grid-template-rows: 1fr; }
-#page-m .is-open .faq-a > p { padding-bottom: 16px; }
+#page-m .is-open .faq-a > p { padding-bottom: 23px; }
 
 /* ---------- ajutor ---------- */
 #page-m .m-help { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; padding: 18px; border-radius: 20px; background: var(--subtle); }
@@ -263,20 +267,23 @@
 #page-m .m-foot { padding: 48px var(--pad) 96px; background: #351a55; color: #fff; }
 #page-m .m-foot > * { max-width: 560px; margin-left: auto; margin-right: auto; }
 #page-m .m-foot-logo img { width: 68px; height: auto; }
-#page-m .m-foot-lead { margin-top: 16px; font-size: 15px; line-height: 22px; color: var(--on-brand-muted); }
-#page-m .m-social { display: flex; gap: 10px; margin-top: 16px; }
+#page-m .m-foot-lead { margin-top: 16px; font-size: 14px; line-height: 20px; color: var(--on-brand-muted); }
+#page-m .m-social { display: flex; gap: 12px; margin-top: 16px; }
 #page-m .m-social a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; background: rgba(255, 255, 255, .12); }
-#page-m .m-foot h3 { font-size: 15px; line-height: 22px; font-weight: 700; margin-bottom: 8px; }
+#page-m .m-foot h3 { font-size: 16px; line-height: 22px; font-weight: 700; margin-bottom: 12px; }
+#page-m .m-foot-cols ul { display: flex; flex-direction: column; gap: 12px; }
 #page-m .m-foot-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 36px; }
-#page-m .m-foot-cols a { display: block; padding: 6px 0; font-size: 15px; line-height: 22px; color: var(--on-brand-muted); }
+#page-m .m-foot-cols a { display: block; padding: 6px 0; margin: -6px 0; font-size: 15px; line-height: 22px; color: var(--on-brand-muted); }
 #page-m .m-foot-contact { margin-top: 32px; font-size: 15px; line-height: 22px; color: var(--on-brand-muted); }
-#page-m .m-foot-phone { display: block; font-size: 22px; line-height: 30px; font-weight: 800; color: #fff; margin-bottom: 4px; }
-#page-m .m-foot-contact p + p { margin-top: 8px; }
-#page-m .m-anpc { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 32px; }
+#page-m .m-foot-contact h3 { margin-bottom: 6px; }
+#page-m .m-foot-phone { display: block; font-size: 22px; line-height: 28px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+#page-m .m-foot-contact p + p { margin-top: 6px; }
+#page-m .m-anpc { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
 #page-m .m-anpc img { height: 40px; width: auto; }
-#page-m .m-legal { margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .14); font-size: 13px; line-height: 20px; color: var(--on-brand-muted); }
-#page-m .m-legal p + p { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 4px; }
-#page-m .m-legal a, #page-m .m-call a { display: inline-block; padding: 6px 0; }
+#page-m .m-legal { margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .14); font-size: 13px; line-height: 18px; color: var(--on-brand-muted); }
+#page-m .m-legal p + p { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 8px; }
+#page-m .m-legal a { padding: 3px 0; margin: -3px 0; } /* țintă de 24 px fără să mărească rândul */
+#page-m .m-call a { padding: 6px 0; } /* inline: zona de atins crește, rândul rămâne de 22 px */
 
 /* ---------- Sofia (fix jos-dreapta) ---------- */
 #page-m .m-sofia { position: fixed; right: 16px; bottom: 16px; z-index: 55; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px; background: linear-gradient(155deg, #512a80 0%, #351a55 100%); box-shadow: var(--elev-2); }

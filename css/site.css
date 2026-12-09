@@ -167,7 +167,7 @@ body { margin: 0; background: #fff; overflow-x: hidden; font-family: 'Open Sans'
 #page [hidden] { display: none !important; }
 /* stările formularului: 4 panouri cu aceeași înălțime (perforația biletului rămâne pe loc) */
 #page .fpanels { width: 416px; }
-#page .fpanel { display: flex; flex-direction: column; gap: 24px; height: 174px; }
+#page .fpanel { display: flex; flex-direction: column; gap: 24px; height: 180px; } /* = Figma: 2 câmpuri de 78 + 24 */
 #page .frow { position: relative; display: flex; gap: 16px; width: 416px; }
 #page .frow.has-swap { height: 78px; }
 #page .frow > label { position: relative; width: 200px; flex: none; }
@@ -258,3 +258,5 @@ body { margin: 0; background: #fff; overflow-x: hidden; font-family: 'Open Sans'
 #page .dd-menu a:hover, #page .dd-menu a:focus-visible { background: var(--hover-light); color: var(--brand); outline: none; }
 #page [data-node-id='I430:4;263:204'] { position: relative; z-index: 65; }
 @media (prefers-reduced-motion: reduce) { #page .dd-menu, #page .dd-chev { transition: none !important; } }
+/* Avatar Sofia (Ajutor): inelul alb stă în afara cercului, ca în Figma (contur OUTSIDE), nu micșorează desenul */
+#page [data-node-id='430:985'] { border: 0 !important; box-shadow: 0 0 0 3.273px #fff; }
