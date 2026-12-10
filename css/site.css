@@ -22,7 +22,7 @@
 
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: #fff; overflow-x: hidden; font-family: 'Open Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: #fff; overflow-x: hidden; overflow-x: clip; /* clip, nu hidden: altfel antetul sticky de pe mobil nu mai rămâne sus */ font-family: 'Open Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 [class*="font-['Open_Sans"] { font-family: 'Open Sans', system-ui, sans-serif !important; }
 /* resetări în stratul base (sub utilitarele Tailwind), ca să nu calce clasele din Figma */
 @layer base {

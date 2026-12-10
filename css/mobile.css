@@ -294,7 +294,7 @@
 #page-m .m-sofia.is-shown { opacity: 1; scale: 1; pointer-events: auto; }
 #page-m .m-sofia.is-ping { animation: m-ping 1s cubic-bezier(0, 0, .58, 1) 2; }
 @keyframes m-ping { 0% { box-shadow: 0 0 0 0 rgba(148, 74, 181, .6), var(--elev-2); } 100% { box-shadow: 0 0 0 14px rgba(148, 74, 181, 0), var(--elev-2); } }
-body.m-menu-open { overflow: hidden; }
+html:has(body.m-menu-open) { overflow: hidden; } /* pe html, nu pe body: altfel antetul sticky dispare când deschizi meniul derulat */
 
 @media (prefers-reduced-motion: reduce) {
   #page-m *, #page-m *::before, #page-m *::after { transition: none !important; animation: none !important; }
@@ -376,3 +376,13 @@ body.m-menu-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   #page-m .m-btn, #page-m .m-svc, #page-m .m-plan, #page-m .m-review, #page-m .m-why li, #page-m .m-help, #page-m .m-banner img:first-child { transition: none !important; }
 }
+
+/* ===== Runda 16: meniul mobil are „Descarcă aplicația” (insignele App Store / Google Play), între linkuri și butonul de apel · Figma „Mobil · Meniu” ===== */
+#page-m .m-menu-app { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; padding: 16px; border-radius: 16px; background: var(--subtle); }
+#page-m .m-menu-app-t { display: flex; align-items: center; gap: 12px; }
+#page-m .m-menu-app-ico { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 999px; background: var(--brand); color: #fff; }
+#page-m .m-menu-app-t > span:last-child { display: flex; flex-direction: column; }
+#page-m .m-menu-app-t b { font-size: 16px; line-height: 22px; font-weight: 700; }
+#page-m .m-menu-app-t small { font-size: 14px; line-height: 20px; color: var(--muted); }
+#page-m .m-menu-app .m-stores { margin-top: 0; gap: 8px; } /* încap pe un rând și la 360 px */
+#page-m .m-menu-app + .m-btn { margin-top: 12px; }
